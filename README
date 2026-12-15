@@ -9,7 +9,3 @@ Aplicación de escritorio desarrollada en Java 21, JavaFX y MySQL utilizando arq
 
 
 
-## Requisitos y Ejecución
-1. Ejecutar el script `database/scriptvetcare.sql` en MySQL Workbench para crear la base de datos `vetcare`.
-2. Verificar credenciales de conexión en `ConexionBD.java`.
-3. Ejecutar el proyecto mediante Maven (`mvn javafx:run` o desde `App.java`).
