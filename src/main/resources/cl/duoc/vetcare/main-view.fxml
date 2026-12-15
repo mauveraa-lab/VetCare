@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.vetcare.controller.MainController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <top>
+        <Label text="Clínica Veterinaria VetCare — Registro de mascotas" BorderPane.alignment="CENTER_LEFT">
+            <font><Font name="System Bold" size="20"/></font>
+            <BorderPane.margin><Insets bottom="15"/></BorderPane.margin>
+        </Label>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="280">
+            <BorderPane.margin><Insets right="15"/></BorderPane.margin>
+            <Label text="Datos generales"><font><Font name="System Bold" size="13"/></font></Label>
+
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="95"/>
+                    <ColumnConstraints prefWidth="175"/>
+                </columnConstraints>
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbTipo" promptText="Seleccione" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Edad (años)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtEdad" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Peso (kg)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPeso" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos del perro"><font><Font name="System Bold" size="12"/></font></Label>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="95"/>
+                    <ColumnConstraints prefWidth="175"/>
+                </columnConstraints>
+                <Label text="Raza" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRaza" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+            <CheckBox fx:id="chkVacuna" text="Vacuna antirrábica vigente"/>
+
+            <Separator/>
+            <Label text="Datos del gato"><font><Font name="System Bold" size="12"/></font></Label>
+            <CheckBox fx:id="chkIndoor" text="Gato indoor (vive dentro de casa)"/>
+
+            <HBox spacing="10">
+                <VBox.margin><Insets top="10"/></VBox.margin>
+                <Button fx:id="btnGuardar" text="Registrar" onAction="#onRegistrar" style="-fx-base: #bae6fd;"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar" disable="true"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" promptText="Filtrar por nombre, tipo o raza..." HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <TableView fx:id="tblMascotas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="75"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="110"/>
+                    <TableColumn fx:id="colEdad" text="Edad" prefWidth="65"/>
+                    <TableColumn fx:id="colPeso" text="Peso (kg)" prefWidth="80"/>
+                    <TableColumn fx:id="colCosto" text="Costo consulta" prefWidth="130"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+                <Button text="Ver Ficha" onAction="#onVerFicha" styleClass="boton-secundario"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true">
+            <BorderPane.margin><Insets top="12"/></BorderPane.margin>
+        </Label>
+    </bottom>
+</BorderPane>
