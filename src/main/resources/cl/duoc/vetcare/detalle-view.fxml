@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.vetcare.controller.DetalleController"
+      spacing="16" prefWidth="480" styleClass="root">
+
+    <VBox styleClass="header-banner" spacing="4">
+        <Label fx:id="lblTituloDetalle" text="Ficha Clínica de Mascota" styleClass="header-title"/>
+        <Label text="Resumen de atención y cálculo polimórfico de arancel" styleClass="header-subtitle"/>
+    </VBox>
+
+    <VBox styleClass="card" spacing="12">
+        <VBox.margin>
+            <Insets left="20" right="20"/>
+        </VBox.margin>
+
+        <Label text="Datos del Paciente" styleClass="section-title"/>
+
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130" prefWidth="140"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="240"/>
+            </columnConstraints>
+
+            <Label text="ID Paciente:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="lblId" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nombre:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="lblNombre" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Tipo:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="lblTipo" text="-" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Edad / Peso:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="lblEdadPeso" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Detalle Específico:" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Label fx:id="lblExtra" text="-" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Separator/>
+
+        <Label text="Desglose de Tarifa" styleClass="section-title"/>
+        <Label fx:id="lblDesglose" text="-" wrapText="true" maxWidth="Infinity" styleClass="badge-info"/>
+
+        <HBox styleClass="total-box" alignment="CENTER_LEFT" spacing="10">
+            <Label text="Total Consulta:" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblCostoTotal" text="\$0" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #1767a5;"/>
+        </HBox>
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT">
+        <VBox.margin>
+            <Insets left="20" right="20" bottom="20"/>
+        </VBox.margin>
+        <Button text="Cerrar Ficha" onAction="#onCerrar" styleClass="boton-primario"/>
+    </HBox>
+</VBox>
